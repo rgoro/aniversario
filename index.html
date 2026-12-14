@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Presentación</title>
+  <style>
+    /* =========================================
+       VARIABLES DE DISEÑO (Edita aquí fuente y colores)
+       ========================================= */
+    :root {
+      --bg-color: #ffffff;
+      --text-color: #111111;
+      --muted-color: #666666;
+      --accent-bg: #111111;
+      --accent-text: #ffffff;
+      --border-color: #e0e0e0;
+      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-color);
+      color: var(--text-color);
+      font-family: var(--font-main);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Contenedor con scroll tipo diapositivas */
+    .deck {
+      height: 100dvh;
+      overflow-y: auto;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+
+    .slide {
+      min-height: 100dvh;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      position: relative;
+    }
+
+    .content {
+      max-width: 640px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    p {
+      font-size: clamp(1.35rem, 4vw, 2rem);
+      line-height: 1.4;
+      font-weight: 400;
+    }
+
+    .subtext {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--muted-color);
+    }
+
+    /* Botones y enlaces */
+    .actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      width: 100%;
+      max-width: 340px;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.75rem 1.5rem;
+      font-family: inherit;
+      font-size: 1rem;
+      text-decoration: none;
+      border-radius: 6px;
+      border: 1px solid var(--text-color);
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn:active {
+      opacity: 0.7;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-bg);
+      color: var(--accent-text);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--text-color);
+    }
+
+    /* Reproductor de audio nativo */
+    audio {
+      width: 100%;
+      max-width: 360px;
+      margin-top: 0.5rem;
+    }
+
+    /* Indicador discreto para bajar */
+    .next-hint {
+      position: absolute;
+      bottom: 1.25rem;
+      background: none;
+      border: none;
+      color: var(--muted-color);
+      font-family: inherit;
+      font-size: 0.9rem;
+      cursor: pointer;
+      padding: 0.5rem 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <main class="deck" id="deck">
+
+    <!-- DIAPOSITIVA 1: Portada -->
+    <section class="slide" id="slide-1">
+      <div class="content">
+        <p>Primera oración de presentación. Una idea clara y directa en pantalla.</p>
+        <p class="subtext">Segunda oración opcional de acompañamiento.</p>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-2')" aria-label="Siguiente">↓ Deslizar o tocar</button>
+    </section>
+
+    <!-- DIAPOSITIVA 2: Texto + Enlaces -->
+    <section class="slide" id="slide-2">
+      <div class="content">
+        <p>Aquí va el segundo mensaje breve con acceso directo a tus enlaces.</p>
+        <div class="actions">
+          <a href="https://ejemplo.com" target="_blank" rel="noopener" class="btn btn-primary">Enlace principal</a>
+          <a href="https://ejemplo.com" target="_blank" rel="noopener" class="btn btn-secondary">Segundo enlace</a>
+        </div>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-3')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+    <!-- DIAPOSITIVA 3: Audio Fake (scrollea a la siguiente) -->
+    <section class="slide" id="slide-3">
+      <div class="content">
+        <p>Escucha el archivo de audio para continuar con la presentación.</p>
+        <div class="actions">
+          <!-- Botón falso con apariencia de descarga/reproducción que avanza a la diapo 4 -->
+          <button type="button" class="btn btn-primary" onclick="goToSlide('slide-4')">
+            ▶ Escuchar audio (archivo.mp3)
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DIAPOSITIVA 4: Audio Real (reproducir y descargar) -->
+    <section class="slide" id="slide-4">
+      <div class="content">
+        <p>Ahora sí, aquí tienes el audio disponible para reproducir o descargar.</p>
+
+        <!-- Reproductor HTML5 (reemplaza 'audio.mp3' por la ruta real de tu archivo) -->
+        <audio controls preload="metadata">
+          <source src="audio.mp3" type="audio/mpeg">
+          Tu navegador no soporta la reproducción de audio.
+        </audio>
+
+        <div class="actions">
+          <a href="audio.mp3" download="audio.mp3" class="btn btn-secondary">
+            Descargar audio (.mp3)
+          </a>
+        </div>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-5')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+    <!-- DIAPOSITIVA 5: Cierre -->
+    <section class="slide" id="slide-5">
+      <div class="content">
+        <p>Oración de cierre. Gracias por llegar hasta aquí.</p>
+        <div class="actions">
+          <button type="button" class="btn btn-secondary" onclick="goToSlide('slide-1')">
+            ↑ Volver al inicio
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    function goToSlide(slideId) {
+      const target = document.getElementById(slideId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  </script>
+
+</body>
+</html>

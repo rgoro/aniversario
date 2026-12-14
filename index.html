@@ -79,7 +79,6 @@
       flex-direction: column;
       gap: 0.85rem;
       width: 100%;
-      max-width: 340px;
       margin-top: 0.5rem;
     }
 
@@ -137,49 +136,75 @@
 
   <main class="deck" id="deck">
 
-    <!-- DIAPOSITIVA 1: Portada -->
     <section class="slide" id="slide-1">
       <div class="content">
-        <p>Primera oración de presentación. Una idea clara y directa en pantalla.</p>
-        <p class="subtext">Segunda oración opcional de acompañamiento.</p>
+        <p>¡Feliz Aniversario, Amor!</p>
+        <p class="subtext">Bienvenida a la otra parte del regalo 🥰</p>
       </div>
       <button class="next-hint" onclick="goToSlide('slide-2')" aria-label="Siguiente">↓ Deslizar o tocar</button>
     </section>
 
-    <!-- DIAPOSITIVA 2: Texto + Enlaces -->
     <section class="slide" id="slide-2">
       <div class="content">
-        <p>Aquí va el segundo mensaje breve con acceso directo a tus enlaces.</p>
-        <div class="actions">
-          <a href="https://ejemplo.com" target="_blank" rel="noopener" class="btn btn-primary">Enlace principal</a>
-          <a href="https://ejemplo.com" target="_blank" rel="noopener" class="btn btn-secondary">Segundo enlace</a>
-        </div>
+        <p>¡Espero que te haya gustado la primera parte!</p>
+        <p class="subtext">La segunda requiere un poco más de explicación</p>
       </div>
       <button class="next-hint" onclick="goToSlide('slide-3')" aria-label="Siguiente">↓ Siguiente</button>
     </section>
 
-    <!-- DIAPOSITIVA 3: Audio Fake (scrollea a la siguiente) -->
     <section class="slide" id="slide-3">
       <div class="content">
-        <p>Escucha el archivo de audio para continuar con la presentación.</p>
+        <p>Y por eso esta targeta página....</p>
+        <p class="subtext">Además de para aumentar un poco el suspenso......</p>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-4')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+    <section class="slide" id="slide-4">
+      <div class="content">
+        <p>Me imagino que querés saber de qué se trata el regalo</p>
+        <p class="subtext">Seguro me estás puteando por lo que tardo en explicar......</p>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-5')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+    <section class="slide" id="slide-5">
+      <div class="content">
+        <p>Además sabés que soy capaz de hacerla larguísima para molestarte</p>
+        <p class="subtext">¿Cuánto más te voy a hacer leer?</p>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-6')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+    <section class="slide" id="slide-6">
+      <div class="content">
+        <p>No tenés que leer nada más, porque lo explico todo en este audio</p>
         <div class="actions">
           <!-- Botón falso con apariencia de descarga/reproducción que avanza a la diapo 4 -->
-          <button type="button" class="btn btn-primary" onclick="goToSlide('slide-4')">
+          <button type="button" class="btn btn-primary" onclick="goToSlide('slide-7')">
             ▶ Escuchar audio (archivo.mp3)
           </button>
         </div>
       </div>
     </section>
 
-    <!-- DIAPOSITIVA 4: Audio Real (reproducir y descargar) -->
-    <section class="slide" id="slide-4">
+    <section class="slide" id="slide-7">
       <div class="content">
-        <p>Ahora sí, aquí tienes el audio disponible para reproducir o descargar.</p>
+        <p>¡Eh pará pará pará! ¿Qué hacés? ¿Me lo vas a hacer escuchar?? ¡Qué vergüenza!!!</p>
+        <p class="subtext">Avisame así me escondo (no mucho así te veo la carita 🥰)</p>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-8')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+
+    <section class="slide" id="slide-8">
+      <div class="content">
+        <p>¿Listo? Bueno, ahora sí, el audio de posta.</p>
 
         <!-- Reproductor HTML5 (reemplaza 'audio.mp3' por la ruta real de tu archivo) -->
         <audio controls preload="metadata">
           <source src="audio.mp3" type="audio/mpeg">
-          Tu navegador no soporta la reproducción de audio.
+          (si aparece este texto es que no se puede pasar y te lo tengo que mandar por otro lado)
         </audio>
 
         <div class="actions">
@@ -188,15 +213,25 @@
           </a>
         </div>
       </div>
-      <button class="next-hint" onclick="goToSlide('slide-5')" aria-label="Siguiente">↓ Siguiente</button>
+      <button class="next-hint" onclick="goToSlide('slide-9')" aria-label="Siguiente">↓ Siguiente</button>
+    </section>
+
+    <section class="slide" id="slide-9">
+      <div class="content">
+        <p>Espero que te guste la idea 🫶🏻</p>
+        <p class="subtext">Está en la próxima diapo</p>
+      </div>
+      <button class="next-hint" onclick="goToSlide('slide-10')" aria-label="Siguiente">↓ Siguiente</button>
     </section>
 
     <!-- DIAPOSITIVA 5: Cierre -->
-    <section class="slide" id="slide-5">
+    <section class="slide" id="slide-10">
       <div class="content">
-        <p>Oración de cierre. Gracias por llegar hasta aquí.</p>
+        <p>Y ahora sí acá está la playlist o <i>mix tape</i> o casette TDK</p>
         <iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/playlist/2cxfffgkIUCDdbnIER8JxW?utm_source=generator&si=af65a6f51af6466d" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
-        <div class="actions">
+        <center><a href="https://open.spotify.com/playlist/2cxfffgkIUCDdbnIER8JxW?si=027952269ac141c8">Link para abrirla directo en espoti<a></center>
+        <p>Te amo muy muchos muchísimos 💖</p>
+        <div class="actions" >
           <button type="button" class="btn btn-secondary" onclick="goToSlide('slide-1')">
             ↑ Volver al inicio
           </button>

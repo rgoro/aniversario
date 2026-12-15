@@ -1,126 +1,174 @@
 /* =========================================
        VARIABLES DE DISEÑO (Edita aquí fuente y colores)
        ========================================= */
-    :root {
-      --bg-gradient: linear-gradient(0deg, #ee84d1 0%, #ae298b 100%);
-      --bg-color: #ee84d1;
-      --text-color: #3145b5;
-      --muted-color: #475ac8;
-      --accent-bg: #3145b5;
-      --accent-text: #ffffff;
-      --border-color: #e0e0e0;
-      --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
+@font-face {
+  font-family: "Fraunces";
+  src: url("fonts/fraunces-v40-latin-800italic.woff2") format("woff2");
+  font-weight: 800;
+  font-style: italic;
+  font-display: swap;
+}
 
-    html, body {
-      height: 100%;
-      background: var(--bg-gradient);
-      color: var(--text-color);
-      font-family: var(--font-main);
-      -webkit-font-smoothing: antialiased;
-    }
+@font-face {
+  font-family: "Bitter";
+  src: url("fonts/bitter-v42-latin-600italic.woff2") format("woff2");
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
 
-    /* Contenedor con scroll tipo diapositivas */
-    .deck {
-      height: 100dvh;
-      overflow-y: auto;
-      scroll-snap-type: y mandatory;
-      scroll-behavior: smooth;
-    }
 
-    .slide {
-      min-height: 100dvh;
-      scroll-snap-align: start;
-      scroll-snap-stop: always;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 2rem 1.5rem;
-      position: relative;
-    }
+:root {
+/* * --bg-gradient: linear-gradient(0deg, #ee84d1 0%, #ae298b 100%);
+  --bg-color: #ee84d1;
+  --text-color: #3145b5;
+  --muted-color: #475ac8;
+  --accent-bg: #3145b5;
+  --accent-text: #ee84d1; */
 
-    .content {
-      max-width: 640px;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 1.5rem;
-    }
+  /* --bg-gradient: linear-gradient(0deg, #fae0f3 0%, #eca8da 100%);
+  --text-color: #162266;
+  --muted-color: #2c3c8f;
+  --accent-bg: #162266;
+  --accent-text: #fae0f3; */
 
-    p {
-      font-size: clamp(1.35rem, 4vw, 2rem);
-      line-height: 1.4;
-      font-weight: 400;
-    }
+  /* --bg-gradient: linear-gradient(0deg, #f7c8eb 0%, #e082c7 100%);
+  --text-color: #121b54;
+  --muted-color: #253482;
+  --accent-bg: #121b54;
+  --accent-text: #f7c8eb; */
 
-    .subtext {
-      font-size: clamp(1rem, 2.5vw, 1.2rem);
-      color: var(--muted-color);
-    }
+  --bg-gradient: linear-gradient(0deg, #f7c8eb 0%, #e082c7 100%);
+  --text-color: #162266;
+  --muted-color: #2c3c8f;
+  --accent-bg: #162266;
+  --accent-text: #f7c8eb;
 
-    /* Botones y enlaces */
-    .actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      width: 100%;
-      margin-top: 0.5rem;
-    }
+  --border-color: #e0e0e0;
+  /* --font-main: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; */
+  --font-main: "Fraunces", Georgia, serif;
+  --font-secondary: "Bitter", Roboto, sans-serif;
+}
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 0.75rem 1.5rem;
-      font-family: inherit;
-      font-size: 1rem;
-      text-decoration: none;
-      border-radius: 6px;
-      border: 1px solid var(--text-color);
-      cursor: pointer;
-      transition: opacity 0.15s ease;
-    }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-    .btn:active {
-      opacity: 0.7;
-    }
+html, body {
+  height: 100%;
+  background: var(--bg-gradient);
+  color: var(--text-color);
+  font-family: var(--font-main);
+  -webkit-font-smoothing: antialiased;
+}
 
-    .btn-primary {
-      background-color: var(--accent-bg);
-      color: var(--accent-text);
-    }
+/* Contenedor con scroll tipo diapositivas */
+.deck {
+  height: 100dvh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
+}
 
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--text-color);
-    }
+.slide {
+  min-height: 100dvh;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem 1.5rem;
+  position: relative;
+}
 
-    /* Reproductor de audio nativo */
-    audio {
-      width: 100%;
-      max-width: 360px;
-      margin-top: 0.5rem;
-    }
+.content {
+  max-width: 640px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
 
-    /* Indicador discreto para bajar */
-    .next-hint {
-      position: absolute;
-      bottom: 1.25rem;
-      background: none;
-      border: none;
-      color: var(--muted-color);
-      font-family: inherit;
-      font-size: 0.9rem;
-      cursor: pointer;
-      padding: 0.5rem 1rem;
-    }
+p {
+  font-size: clamp(1.35rem, 4vw, 2rem);
+  line-height: 1.4;
+  font-weight: 400;
+}
+
+.subtext {
+  font-family: var(--font-secondary);
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  color: var(--muted-color);
+}
+
+/* Botones y enlaces */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: 100%;
+  margin-top: 0.5rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font-family: inherit;
+  font-size: 1rem;
+  text-decoration: none;
+  border-radius: 6px;
+  border: 1px solid var(--text-color);
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:active {
+  opacity: 0.7;
+}
+
+.btn-primary {
+  background-color: var(--accent-bg);
+  color: var(--accent-text);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--text-color);
+}
+
+/* Reproductor de audio nativo */
+audio {
+  width: 100%;
+  max-width: 360px;
+  margin-top: 0.5rem;
+}
+
+/* Indicador discreto para bajar */
+.next-hint {
+  position: absolute;
+  bottom: 1.25rem;
+  background: none;
+  border: none;
+  color: var(--muted-color);
+  font-family: inherit;
+  font-size: 0.9rem;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+}
+
+audio {
+  /* width: 100%;
+  max-width: 360px;
+  margin-top: 0.5rem; */
+  color-scheme: dark;
+  /*filter: var(--audio-filter);*/
+}

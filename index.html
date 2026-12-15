@@ -56,7 +56,7 @@
         <p>No tenés que leer nada más, porque lo explico todo en este audio</p>
         <div class="actions">
           <!-- Botón falso con apariencia de descarga/reproducción que avanza a la diapo 4 -->
-          <button type="button" class="btn btn-primary" onclick="goToSlide('slide-7')">
+          <button type="button" class="btn btn-primary" onclick="fastScrollToSlide('slide-7', 150)">
             ▶ Escuchar audio (archivo.mp3)
           </button>
         </div>
@@ -65,7 +65,7 @@
 
     <section class="slide" id="slide-7">
       <div class="content">
-        <p>¡Eh pará pará pará! ¿Qué hacés? ¿Me lo vas a hacer escuchar?? ¡Qué vergüenza!!!</p>
+        <p>¡Eh pará pará pará! ¿Qué hacés? ¿Me vas a hacer escuchar mi propia voz?? ¡Qué vergüenza!!!</p>
         <p class="subtext">Avisame así me escondo (no mucho así te veo la carita 🥰)</p>
       </div>
       <button class="next-hint" onclick="goToSlide('slide-8')" aria-label="Siguiente">↓ Siguiente</button>
@@ -118,10 +118,44 @@
 
   <script>
     function goToSlide(slideId) {
-      const target = document.getElementById(slideId);
-      if (target) {
-        target.scrollIntoView({ behavior: 'smooth' });
-      }
+        const target = document.getElementById(slideId);
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+        }
+    }
+
+    function fastScrollToSlide(slideId, duration = 200) {
+        const deck = document.getElementById('deck');
+        const target = document.getElementById(slideId);
+        if (!deck || !target) return;
+
+        const startY = deck.scrollTop;
+        const targetY = target.offsetTop;
+        const distance = targetY - startY;
+        const startTime = performance.now();
+
+        // Desactiva temporalmente snap y smooth nativo para que no frenen el salto
+        deck.style.scrollSnapType = 'none';
+        deck.style.scrollBehavior = 'auto';
+
+        function step(currentTime) {
+        const elapsed = currentTime - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        // Curva ease-out rápida
+        const ease = 1 - Math.pow(1 - progress, 3);
+
+        deck.scrollTop = startY + distance * ease;
+
+        if (progress < 1) {
+            requestAnimationFrame(step);
+        } else {
+            // Restaura el comportamiento normal al terminar
+            deck.style.scrollSnapType = '';
+            deck.style.scrollBehavior = '';
+        }
+        }
+
+        requestAnimationFrame(step);
     }
   </script>
 
